@@ -1,115 +1,87 @@
-## Lecture 07 – Gemini Anchored Image Demos
+# Anchored Dreams — Gemini Image Studio
 
-This repo contains a set of small Python scripts that demonstrate **“anchored” image generation** using Google’s Gemini image models.  
-Each script loads one or more local images (influencers, products, or scenes), sends them with a text prompt to the Gemini API, and saves + opens the generated result.
+A Vite + React classroom demo for **anchored image generation** with Google Gemini.
+
+You pick up to three photos (people, products, scenes), write a prompt that refers to them as `image 1`, `image 2`, and `image 3`, and Gemini returns a new image that keeps those subjects consistent.
+
+## What it does
+
+- Browse a starter gallery, or add your own images via **upload**, **drag & drop**, or a **paste box** (copy from the web → paste → **Add**)
+- Select up to **3** images; order matters (first selected = Image 1, etc.)
+- Type `@` in the prompt to insert `image 1` / `image 2` / `image 3` while seeing a thumbnail so you know which photo you’re referencing
+- Press the robot **Generate** button to call Gemini
+- Click the result to zoom; use **Download** to save a PNG
+
+Default model: `gemini-2.5-flash-image` (flash tier, good for demos).
+
+## Setup
 
 ### 1. Prerequisites
 
-- **Python**: 3.10 or later
-- **Google Gemini API key**
-  - Get an API key from the Gemini developer console.
-  - Put it in a `.env` file in this folder:
+- [Node.js](https://nodejs.org/) 18 or later
+- A [Google Gemini API key](https://aistudio.google.com/apikey)
 
-    ```env
-    GEMINI_API_KEY=YOUR_API_KEY_HERE
-    ```
-
-- **Install dependencies**
+### 2. Install dependencies
 
 From this folder:
 
 ```bash
-pip install -r requirements.txt
+npm install
 ```
 
-This installs:
-- `google-genai` – Google Gen AI SDK
-- `python-dotenv` – loads variables from `.env`
-- `Pillow` – image loading and display
+### 3. Add your API key
 
-### 2. Project structure
-
-- `anchor_image_01.py` – Single influencer into a text-described scene  
-- `anchor_image_02.py` – Influencer + product, product placed on influencer  
-- `anchor_image_03.py` – Two influencers + product combined in a scene  
-- `anchor_image_04.py` – Two influencers composited into a scene image  
-- `images/`
-  - `lisa.jpg`, `benito.jpg`, `zlisto.jpeg` – influencer photos
-  - `headphones.png` – product image
-  - `yale_som.webp` – background / scene image
-  - `generated_image_*.png` – generated outputs
-- `.env` – holds `GEMINI_API_KEY` (and optionally `MODEL`)
-- `requirements.txt` – Python dependencies
-
-All scripts read and write images within the `images/` directory.
-
-### 3. Common script behavior
-
-All `anchor_image_0X.py` scripts follow the same pattern:
-
-1. Load environment variables via `python-dotenv`.
-2. Create a Gemini client with `GEMINI_API_KEY`.
-3. Set a **model**:
-   - Default: `gemini-2.5-flash-image` (cheaper)
-   - Optional: `gemini-3-pro-image-preview` (commented out, more expensive)
-4. Define a natural-language **prompt** that describes the desired output.
-5. Load one or more images from `images/`.
-6. Call `client.models.generate_content(...)` with:
-   - `contents=[prompt_text, <image1>, <image2>, ...]`
-   - `config=types.GenerateContentConfig(response_modalities=["IMAGE"], image_config=types.ImageConfig(...))`
-7. For each generated candidate:
-   - Save it into `images/` with a timestamped filename, e.g.  
-     `generated_image_gemini-2.5-flash-image_YYYYMMDD_HHMMSS_0.png`
-   - Open the image using `PIL.Image.show()` so it appears in your default viewer.
-
-### 4. Scripts overview and how to run
-
-From this folder, you can run any script like:
+Copy the example env file and edit it:
 
 ```bash
-python anchor_image_01.py
+cp .env.example .env
 ```
 
-Each script focuses on a different anchored-image use case:
+Put your key in `.env`:
 
-- **`anchor_image_01.py` – Single influencer in a scene**
-  - Input: `images/benito.jpg`
-  - Prompt: Put the person from the photo on a couch in a high-end NYC loft at golden hour.
-  - Output: New scene featuring that person in the described environment.
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
 
-- **`anchor_image_02.py` – Influencer + product**
-  - Inputs: `images/lisa.jpg`, `images/headphones.png`
-  - Prompt: Person from Image 1 wearing the product from Image 2 in a high-end NYC loft.
-  - Output: Influencer wearing the headphones in the defined scene.
+Notes:
 
-- **`anchor_image_03.py` – Two influencers + product**
-  - Inputs: `images/lisa.jpg`, `images/benito.jpg`, `images/headphones.png`
-  - Prompt: Puts both people into the same scene, with one wearing the product.
-  - Output: Multi-person composition with product placement.
+- `.env` is gitignored — never commit your real key
+- Restart the dev server after changing `.env`
+- You can also use `VITE_GEMINI_API_KEY` if you prefer that name
 
-- **`anchor_image_04.py` – Two influencers into a background scene**
-  - Inputs: `images/lisa.jpg`, `images/benito.jpg`, `images/yale_som.webp`
-  - Prompt: Places both influencers into the Yale SOM sign scene, posed together.
-  - Output: Composite image with both people integrated into the background.
+### 4. Run the app
 
-### 5. Notes and tips
+```bash
+npm run dev
+```
 
-- **Model choice**: To try the more advanced model, uncomment the `gemini-3-pro-image-preview` line in a script and comment out `gemini-2.5-flash-image`.
-- **Image assets**: You can swap in your own influencer/product/scene images by replacing the files in `images/` or changing the filenames in the scripts.
+Open the URL Vite prints (usually `http://localhost:5173`).
 
-### 6. 💰 API cost & model selection
+## How to use
 
-When building production-ready applications, choosing between the **Flash** and **Pro** tiers is a balance of artistic fidelity versus unit cost.
+1. **Add images** (optional): upload, drag onto the page, or paste into the paste box and click **Add**
+2. **Select** 1–3 thumbnails (labels show Image 1, Image 2, Image 3)
+3. **Write a prompt**, e.g. `Put the person from image 1 on a couch in a high-end loft at golden hour`
+4. Type `@` to pick a selected image by thumbnail; the text inserted is just `image 1`, etc.
+5. Click **Generate**
+6. Zoom or download the result
 
-- **Model tiers**
-  - **Gemini 2.5 Flash**
-    - **API ID**: `gemini-2.5-flash-image`
-    - **Approx. cost per image**: **~$0.039**
-    - **Use cases**: Rapid prototyping, single subjects, high-volume social media assets.
-  - **Gemini 3 Pro**
-    - **API ID**: `gemini-3-pro-image-preview`
-    - **Approx. cost per image**: **~$0.134**
-    - **Use cases**: High-fidelity brand assets, complex multi-person scenes, 4K resolution.
+Starter assets live in `public/images/`. Uploaded/pasted images stay in the browser session only (they’re not written to disk).
 
-For classroom demos and quick experiments, **Flash** is usually the best default; reserve **Pro** for final, production-quality creatives where the extra fidelity is worth the added cost.
+## Project structure
 
+```
+├── public/images/     # starter photos
+├── src/App.jsx        # UI + Gemini call
+├── .env.example       # template for your API key
+├── package.json
+└── vite.config.js
+```
+
+## Scripts
+
+| Command         | Description              |
+| --------------- | ------------------------ |
+| `npm run dev`   | Start local dev server   |
+| `npm run build` | Production build         |
+| `npm run preview` | Preview the production build |

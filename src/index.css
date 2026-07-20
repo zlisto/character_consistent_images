@@ -1,0 +1,53 @@
+:root {
+  --sky-deep: #061525;
+  --sky-mid: #0f2a4a;
+  --horizon: #2a4a6e;
+  --sand: #b8955a;
+  --sand-lit: #d4b87a;
+  --bone: #efe6d4;
+  --ink: #0a1628;
+  --crimson: #9a2f45;
+  --gold: #c9a84c;
+  --mist: rgba(239, 230, 212, 0.12);
+
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--bone);
+  background: var(--sky-deep);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
