@@ -2,8 +2,27 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { GoogleGenAI } from '@google/genai'
 import './App.css'
 
-const MODEL = 'gemini-2.5-flash-image'
 const MAX_IMAGES = 3
+
+const IMAGE_MODELS = [
+  {
+    id: 'gemini-3.1-flash-lite-image',
+    label: 'Lite — Gemini 3.1 Flash Lite',
+    hint: 'Fastest / cheapest (weaker with multi-image refs)',
+  },
+  {
+    id: 'gemini-3.1-flash-image',
+    label: 'Flash — Gemini 3.1 Flash',
+    hint: 'Best default for anchored demos',
+  },
+  {
+    id: 'gemini-3-pro-image',
+    label: 'Pro — Gemini 3 Pro',
+    hint: 'Highest quality, more expensive',
+  },
+]
+
+const DEFAULT_MODEL = 'gemini-3.1-flash-image'
 
 const STARTER_GALLERY = [
   { id: 'lisa', src: '/images/lisa.jpg', label: 'lisa.jpg', removable: false },
@@ -89,6 +108,7 @@ export default function App() {
   const [zoomOpen, setZoomOpen] = useState(false)
   const [dragging, setDragging] = useState(false)
   const [pasteDraft, setPasteDraft] = useState([])
+  const [model, setModel] = useState(DEFAULT_MODEL)
   const textareaRef = useRef(null)
   const fileInputRef = useRef(null)
   const pasteBoxRef = useRef(null)
@@ -338,7 +358,7 @@ export default function App() {
       const imageParts = await Promise.all(selectedImages.map((img) => fileToBase64Part(img.src)))
 
       const response = await ai.models.generateContent({
-        model: MODEL,
+        model,
         contents: [prompt.trim(), ...imageParts],
         config: {
           responseModalities: ['TEXT', 'IMAGE'],
@@ -557,15 +577,32 @@ export default function App() {
           </div>
 
           <div className="actions">
-            <button
-              type="button"
-              className="ai-button"
-              onClick={generate}
-              disabled={loading}
-            >
-              <RobotIcon />
-              <span>{loading ? 'Dreaming…' : 'Generate'}</span>
-            </button>
+            <div className="generate-row">
+              <button
+                type="button"
+                className="ai-button"
+                onClick={generate}
+                disabled={loading}
+              >
+                <RobotIcon />
+                <span>{loading ? 'Dreaming…' : 'Generate'}</span>
+              </button>
+              <label className="model-picker">
+                <span className="model-picker-label">Model</span>
+                <select
+                  value={model}
+                  onChange={(e) => setModel(e.target.value)}
+                  disabled={loading}
+                  aria-label="Image generation model"
+                >
+                  {IMAGE_MODELS.map((m) => (
+                    <option key={m.id} value={m.id} title={m.hint}>
+                      {m.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
             <p className="status" role="status">
               {status}
             </p>

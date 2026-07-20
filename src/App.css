@@ -449,6 +449,54 @@
   margin-top: 1.1rem;
 }
 
+.generate-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.65rem;
+}
+
+.model-picker {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: min(100%, 240px);
+}
+
+.model-picker-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(239, 230, 212, 0.45);
+}
+
+.model-picker select {
+  appearance: none;
+  padding: 0.7rem 2.2rem 0.7rem 0.85rem;
+  border: 1px solid rgba(201, 168, 76, 0.45);
+  background:
+    linear-gradient(45deg, transparent 50%, var(--sand-lit) 50%) calc(100% - 14px) / 6px 6px no-repeat,
+    linear-gradient(135deg, var(--sand-lit) 50%, transparent 50%) calc(100% - 9px) / 6px 6px no-repeat,
+    rgba(6, 21, 37, 0.65);
+  color: var(--bone);
+  font: inherit;
+  font-size: 0.88rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.model-picker select:hover,
+.model-picker select:focus {
+  border-color: var(--gold);
+}
+
+.model-picker select:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .ai-button {
   display: inline-flex;
   align-items: center;

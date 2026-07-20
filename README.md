@@ -12,7 +12,7 @@ You pick up to three photos (people, products, scenes), write a prompt that refe
 - Press the robot **Generate** button to call Gemini
 - Click the result to zoom; use **Download** to save a PNG
 
-Default model: `gemini-2.5-flash-image` (flash tier, good for demos).
+Default model: `gemini-3.1-flash-image` (Flash). Use the Model dropdown next to Generate to switch to Lite or Pro.
 
 ## Setup
 
